@@ -16,11 +16,19 @@ export interface ModuleMeta {
   published: boolean;
 }
 
+export interface TopicCard {
+  what: string;
+  why: string;
+  read: { name: string; url?: string };
+  prompt: string[];
+}
+
 export interface Topic {
   name: string;
   priority: Priority;
   hours: number;
   note?: string;
+  card?: TopicCard;
 }
 
 export interface TopicGroup {

@@ -979,6 +979,63 @@ details[open] > summary .chev {
 .topic-extra .why {
   color: var(--muted);
 }
+.topic-list li.has-card {
+  display: block;
+  padding: 0;
+}
+.topic-card > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 24px;
+}
+.topic-card > summary .chev {
+  margin-top: 5px;
+  color: var(--muted);
+}
+.topic-card > summary .name {
+  flex: 1;
+  min-width: 0;
+}
+.topic-card .card-body {
+  padding: 4px 24px 20px 52px;
+}
+.topic-card .symptom-fix {
+  margin-bottom: 18px;
+}
+.card-label {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.prompt {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--body);
+  background: var(--code-bg);
+  border-radius: 8px;
+}
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.button.small {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 0.9375rem;
+}
+.copy-status {
+  font-size: 0.9375rem;
+  color: var(--secondary);
+}
 
 /* 05 week plan */
 .week-tabs {
@@ -1472,6 +1529,13 @@ details[open] > summary .chev {
   }
   .disclosure > .content {
     padding: 0 18px 18px 46px;
+  }
+  .topic-card > summary {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .topic-card .card-body {
+    padding: 4px 18px 18px;
   }
   .provenance .content {
     padding: 0 18px 20px;

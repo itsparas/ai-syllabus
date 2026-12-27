@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { ModuleContent, Priority, Topic } from "@/content/types";
 import { PARTS, type PartKey } from "@/lib/parts";
 import { CheckCount, CheckList } from "../Checks";
+import { CopyButton } from "../CopyButton";
 import { ChevronRight } from "../Icons";
 import { Rich } from "../Rich";
 import { WeekTabs } from "../WeekTabs";
@@ -154,6 +155,59 @@ function Extra({ kind, topics }: { kind: Priority; topics: Topic[] }) {
   );
 }
 
+function TopicRow({ topic }: { topic: Topic }) {
+  const card = topic.card;
+  if (!card) {
+    return (
+      <li>
+        <span>
+          <Rich text={topic.name} />
+        </span>
+        <span className="hours">{topic.hours} h</span>
+      </li>
+    );
+  }
+  const promptText = card.prompt.join("\n");
+  return (
+    <li className="has-card">
+      <details className="topic-card">
+        <summary>
+          <ChevronRight />
+          <span className="name">
+            <Rich text={topic.name} />
+          </span>
+          <span className="hours">{topic.hours} h</span>
+        </summary>
+        <div className="card-body">
+          <dl className="symptom-fix">
+            <dt>What</dt>
+            <dd>
+              <Rich text={card.what} />
+            </dd>
+            <dt>Why</dt>
+            <dd>
+              <Rich text={card.why} />
+            </dd>
+            <dt>Read</dt>
+            <dd>
+              {card.read.url ? (
+                <a href={card.read.url} target="_blank" rel="noreferrer">
+                  {card.read.name}
+                </a>
+              ) : (
+                <Rich text={card.read.name} />
+              )}
+            </dd>
+          </dl>
+          <p className="card-label">Prompt to give an AI tutor</p>
+          <pre className="prompt">{promptText}</pre>
+          <CopyButton text={promptText} label={`Copy prompt: ${topic.name.replaceAll("`", "")}`} />
+        </div>
+      </details>
+    </li>
+  );
+}
+
 function TopicsPart({ m }: { m: ModuleContent }) {
   return (
     <section id="topics" aria-label="Topics">
@@ -170,12 +224,7 @@ function TopicsPart({ m }: { m: ModuleContent }) {
             <div className="surface">
               <ul className="topic-list" aria-label={`Must know: ${g.title}`}>
                 {must.map((t) => (
-                  <li key={t.name}>
-                    <span>
-                      <Rich text={t.name} />
-                    </span>
-                    <span className="hours">{t.hours} h</span>
-                  </li>
+                  <TopicRow key={t.name} topic={t} />
                 ))}
               </ul>
               {(good.length > 0 || skip.length > 0) && (
@@ -452,7 +501,7 @@ export function partIntro(m: ModuleContent, key: PartKey): string {
     case "overview":
       return m.meta.summary;
     case "topics":
-      return `${topicHours} hours of topics, including hands-on practice, then ${other}. Every row is must-know; each group ends with what is only good to know and what to skip.`;
+      return `${topicHours} hours of topics, including hands-on practice, then ${other}. Every row is must-know; each group ends with what is only good to know and what to skip. Open a row to see what the topic is, why it matters, one official page to read, and a prompt to give an AI tutor.`;
     case "weeks":
       return "Sessions A, B and C are 2-hour weekday sessions. Session D is the 4-hour weekend block.";
     case "practice":

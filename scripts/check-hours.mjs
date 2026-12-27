@@ -41,6 +41,11 @@ for (const mod of published) {
   for (const g of mod.topicGroups) {
     const sum = g.topics.reduce((a, t) => a + t.hours, 0);
     if (sum !== g.hours) fail(`module ${id}, "${g.title}": topics sum to ${sum}, group says ${g.hours}`);
+    for (const t of g.topics) {
+      if (t.priority !== "must") continue;
+      const c = t.card;
+      if (!c?.what || !c.why || !c.read?.name || !c.prompt?.length) fail(`module ${id}: must-know topic "${t.name}" has no card`);
+    }
   }
   const topics = mod.topicGroups.reduce((a, g) => a + g.hours, 0);
   const other = mod.otherHours.reduce((a, o) => a + o.hours, 0);

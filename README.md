@@ -39,6 +39,7 @@ Needs Node 20.9 or newer. Built and checked with Next.js 16.5, React 19.3 and Ty
 Every module follows the same 11 sections, so a new module is one typed file.
 
 1. Copy `src/content/modules/module-01.ts` to `module-02.ts` and fill it in. The shape is `ModuleContent` in `src/content/types.ts`; TypeScript tells you if a section is missing.
+   Every must-know topic needs a `card`: `what` and `why` (one sentence each), `read` (one official page you have opened), and `prompt` (the lines of a prompt for an AI tutor). `npm run check:hours` fails when a card is missing.
 2. In `src/content/modules/index.ts`, replace that module's placeholder entry with `module02.meta` and add it to `published`.
 3. Add it to the `published` array in `scripts/check-hours.mjs`, then run `npm run check:hours`.
 
@@ -57,6 +58,7 @@ Text in content files can use backticks for inline code.
 - One reading column, capped at about 75 characters a line.
 - A module is split into six pages so the week plan is one click away and no page is overwhelming.
 - Topic lists show only must-know rows; good-to-know and skip items sit in one quiet line under each group.
+- Each must-know row opens to a small card: what it is, why it matters, one official page, and a prompt with a Copy button.
 - Answers to interview questions are hidden until opened, so you can test yourself.
 - Font sizes are in rem and respect the browser's text-size setting; colours meet WCAG AA contrast in both themes.
 # ai-syllabus
